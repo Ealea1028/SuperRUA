@@ -1,0 +1,23 @@
+stage: behavior_cloning
+
+training:
+  optimizer: adamw
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  batch_size: 128
+  epochs: 15
+  patience: 3
+
+loss:
+  discrete: cross_entropy
+  continuous: smooth_l1
+  discrete_weight: 1.0
+  continuous_weight: 1.0
+  mask_inactive_dims: true
+
+evaluation:
+  interval_epochs: 1
+  save_best: true
+
+debug:
+  overfit_samples: 32

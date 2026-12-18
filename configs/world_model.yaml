@@ -1,0 +1,32 @@
+stage: world_model
+
+training:
+  optimizer: adamw
+  learning_rate: 0.001
+  batch_size: 256
+  epochs: 30
+  patience: 4
+
+world_model:
+  residual_prediction: true
+
+prediction:
+  state_delta: true
+  duration: true
+  rejected: true
+  termination_class: true
+
+loss:
+  state: smooth_l1
+  duration: smooth_l1
+  rejection: binary_cross_entropy
+  termination: cross_entropy
+
+data:
+  include_success: true
+  include_failure: true
+  include_rejection: true
+
+evaluation:
+  interval_epochs: 1
+  save_best: true

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superrua"
+version = "0.1.0"
+description = "A research framework for hybrid discrete-continuous robot-use agents."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+training = [
+    "torch>=2.6",
+    "transformers>=5.5.0",
+    "accelerate",
+    "safetensors",
+    "qwen-vl-utils",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

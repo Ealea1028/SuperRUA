@@ -1,0 +1,60 @@
+project:
+  name: SuperRUA
+  version: "0.1.0"
+  seed: 17
+
+# Resolve paths relative to the SuperRUA repository root.
+upstream:
+  fast_rua_root: ../Fast-RUA
+  fast_rua_commit: 51f1db0f397e14f58b8ea71bb647a7cfe8ed28bd
+  supermimic_root: ../SuperMimic/upstream
+  supermimic_commit: 278681ec185fe031a30c63b17cd6ca0eb9102f1b
+
+backbone:
+  model_name: Haodong082399/Fast-RUA-4B-SFT
+  freeze: true
+  dtype: bfloat16
+  max_length: 4096
+  history_calls: 4
+
+action:
+  tools: [MOVE, MOVE_YAW, OPEN, CLOSE, FINISH]
+  max_args: 4
+  active_dims:
+    MOVE: 3
+    MOVE_YAW: 4
+    OPEN: 0
+    CLOSE: 0
+    FINISH: 0
+  position_unit: meter
+  rotation_unit: radian
+
+policy:
+  hidden_dims: [512, 512]
+  activation: silu
+  init_std: 0.15
+  min_std: 0.03
+  max_std: 0.5
+
+world_model:
+  hidden_dims: [256, 256, 256]
+  activation: silu
+  horizon: 1
+
+environment:
+  name: libero
+  profile: libero
+  task: libero_spatial_swap_t0
+  cameras: [agentview, wrist]
+  max_decisions: 40
+
+runtime:
+  device: cuda
+  feature_batch_size: 1
+  feature_dtype: bfloat16
+  head_dtype: float32
+
+paths:
+  data_dir: ./data
+  checkpoint_dir: ./checkpoints
+  output_dir: ./outputs
